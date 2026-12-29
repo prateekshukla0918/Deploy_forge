@@ -60,3 +60,5 @@ docker-compose.override.yaml
 *.backup
 *.db-*
 .terraform.tfstate.lock.info
+# Vercel project metadata and deployment credentials
+.vercel/

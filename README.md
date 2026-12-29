@@ -1,5 +1,7 @@
 # DeployForge
 
+**[Explore the public showcase](https://deployforge-portfolio-six.vercel.app/)** · Browse original screenshots and measured results. The interactive dashboard and deployment controls require the local backend.
+
 DeployForge is a local deployment platform for trusted applications. Take a commit through a Docker build, follow live logs, switch traffic between releases, inspect real infrastructure and practice recovery on a disposable application. The Terraform workspace provisions local Docker resources and validates a restricted AWS template.
 
 [Dashboard](http://127.0.0.1:3100/dashboard) · [Eight-minute demo](docs/DEMO_GUIDE.md) · [Verification matrix](docs/TEST_REPORT.md) · [Architecture](docs/ARCHITECTURE.md) · [Security](docs/SECURITY.md) · [Interview Q&A](docs/INTERVIEW_PREPARATION.md) · [Résumé bullets](docs/TEST_REPORT.md#résumé-bullets)
@@ -103,7 +105,7 @@ The [publication check](reports/phase8/publication.json) built [GoogleCloudPlatf
 
 ## Verification and limitations
 
-During verification on 27–28 December 2026, a clean source copy passed lockfile installation, all eight migrations and 21 unit/API tests. The combined local journey served 30/30 requests across a V1 → V2 switch. In a separate recovery test a deliberate V4 failure produced 3.553 s of sampled interruption. Terraform updated a container from 96 to 128 MiB in place before teardown. These are small local measurements. See [measured results and test commands](docs/TEST_REPORT.md) and the [CI workflow](.github/workflows/ci.yml). The eight distinct browser workflows passed across the original and targeted reruns. All 20 Grafana panels returned data. Hosted CI has not run.
+During verification on 27–28 December 2026, a clean source copy passed lockfile installation, all eight migrations and 21 unit/API tests. The combined local journey served 30/30 requests across a V1 → V2 switch. In a separate recovery test a deliberate V4 failure produced 3.553 s of sampled interruption. Terraform updated a container from 96 to 128 MiB in place before teardown. These are small local measurements. See [measured results and test commands](docs/TEST_REPORT.md) and the [CI workflow](.github/workflows/ci.yml). The eight distinct browser workflows passed across the original and targeted reruns. All 20 Grafana panels returned data. [The first GitHub Actions run](https://github.com/prateekshukla0918/Deploy_forge/actions/runs/52564244852) passed on 29 December 2026.
 
 | Observability | Terraform builder |
 |---|---|
