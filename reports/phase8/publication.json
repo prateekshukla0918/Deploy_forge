@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-28",
+  "changes": {
+    "node_modules/bullmq/node_modules/semver": {
+      "from": "7.8.5",
+      "to": "7.8.6"
+    },
+    "node_modules/effect": {
+      "from": "3.21.0",
+      "to": "3.22.1"
+    }
+  },
+  "productionBefore": {
+    "severities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 3,
+      "high": 4,
+      "critical": 0,
+      "total": 7
+    },
+    "packages": [
+      "@prisma/config",
+      "bullmq",
+      "cron-parser",
+      "deepmerge-ts",
+      "effect",
+      "prisma",
+      "semver"
+    ]
+  },
+  "productionAfter": {
+    "severities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 2,
+      "high": 3,
+      "critical": 0,
+      "total": 5
+    },
+    "packages": [
+      "@prisma/config",
+      "bullmq",
+      "cron-parser",
+      "deepmerge-ts",
+      "prisma"
+    ]
+  },
+  "requiredOnlyAfter": {
+    "severities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 2,
+      "high": 0,
+      "critical": 0,
+      "total": 2
+    },
+    "packages": [
+      "bullmq",
+      "cron-parser"
+    ]
+  },
+  "underlyingAdvisories": [
+    {
+      "name": "cron-parser",
+      "title": "cron-parser: Unbounded cron field expansion causes heap exhaustion (DoS) in `CronExpressionParser.parse()`",
+      "url": "https://github.com/advisories/GHSA-r9w7-75q6-r884",
+      "range": "<=5.10.0"
+    },
+    {
+      "name": "deepmerge-ts",
+      "title": "DeepmergeTS has stack exhaustion when merging recursive object graphs",
+      "url": "https://github.com/advisories/GHSA-ggr8-5vv4-36mx",
+      "range": "<8.0.0"
+    }
+  ],
+  "checks": [
+    "npm ci --dry-run --ignore-scripts --no-fund --no-audit",
+    "Prisma validation and status (8 migrations)",
+    "API integration tests 10/10",
+    "22 Git exclusion probes on prospective checkout",
+    "GitHub Actions YAML, references and scripts checked locally only"
+  ],
+  "githubDeployment": {
+    "source": "https://github.com/GoogleCloudPlatform/cloud-run-hello",
+    "branch": "master",
+    "commit": "b53130f53156aaa67c2a85dddafe9b35b9357d85",
+    "runtime": "Local Docker on colima-deployforge",
+    "releaseId": "dbb45ffb-afe3-40b9-a093-25e707b5ec0a",
+    "phase": "STABLE",
+    "health": "HEALTHY",
+    "gatewayStatus": 200,
+    "verified": [
+      "public metadata",
+      "branch tip",
+      "worker clone and build",
+      "Nginx release header",
+      "JSON response matched configured service and revision",
+      "disposable project and account removed",
+      "temporary approval absent from default configuration",
+      "ordinary worker restored",
+      "retained demo HTTP 200"
+    ]
+  }
+}

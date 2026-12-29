@@ -1,0 +1,12 @@
+(version 1)
+(allow default)
+; Limit only Docker endpoints. System resolver services may use Unix sockets.
+(deny network-outbound
+  (remote unix-socket (subpath (param "COLIMA")))
+  (remote unix-socket (subpath (param "DOCKER")))
+  (remote unix-socket (literal "/private/var/run/docker.sock"))
+  (remote unix-socket (literal "/var/run/docker.sock")))
+(deny file-read* file-write*
+  (subpath (param "COLIMA"))
+  (subpath (param "DOCKER"))
+  (subpath (param "STATE")))

@@ -1,0 +1,507 @@
+{
+  "id": "5da19ad5-0dfd-4ff9-8d64-67dbecc436b0",
+  "projectId": "543ac88f-3b05-4717-ab82-fd3e0da8ef3e",
+  "deploymentId": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4",
+  "candidateId": null,
+  "kind": "terminate",
+  "seconds": 12,
+  "probeMs": 400,
+  "expected": "Kill the active demo container once. Expect failed probes until the monitor restarts it and verifies Nginx.",
+  "state": "COMPLETED",
+  "slot": null,
+  "cancelled": false,
+  "createdAt": "2026-12-27T07:12:48.748Z",
+  "startedAt": "2026-12-27T07:12:48.915Z",
+  "injectedAt": "2026-12-27T07:12:54.194Z",
+  "endedAt": "2026-12-27T07:13:06.836Z",
+  "outcome": "Expected effect observed and healthy routing verified",
+  "samples": [
+    {
+      "at": 1798355568935,
+      "ms": 1,
+      "cpu": 0.2733665835411471,
+      "phase": "Baseline",
+      "memory": 11870208,
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4",
+      "observed": 1798355567962
+    },
+    {
+      "at": 1798355569338,
+      "ms": 7,
+      "phase": "Baseline",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355569739,
+      "ms": 8,
+      "phase": "Baseline",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355570141,
+      "ms": 3,
+      "cpu": 2.218282828282828,
+      "phase": "Baseline",
+      "memory": 10567680,
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4",
+      "observed": 1798355569943
+    },
+    {
+      "at": 1798355570543,
+      "ms": 4,
+      "phase": "Baseline",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355570943,
+      "ms": 2,
+      "phase": "Baseline",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355571344,
+      "ms": 6,
+      "phase": "Baseline",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355571746,
+      "ms": 5,
+      "phase": "Baseline",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355572148,
+      "ms": 4,
+      "cpu": 0.4476,
+      "phase": "Baseline",
+      "memory": 10731520,
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4",
+      "observed": 1798355571950
+    },
+    {
+      "at": 1798355572551,
+      "ms": 4,
+      "phase": "Baseline",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355572950,
+      "ms": 2,
+      "phase": "Baseline",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355573352,
+      "ms": 3,
+      "phase": "Baseline",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355573754,
+      "ms": 6,
+      "phase": "Baseline",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355574156,
+      "ms": 4,
+      "cpu": 0.5200997506234415,
+      "phase": "Baseline",
+      "memory": 10932224,
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4",
+      "observed": 1798355573956
+    },
+    {
+      "at": 1798355574559,
+      "ms": 1106,
+      "phase": "Fault",
+      "status": 0,
+      "release": null
+    },
+    {
+      "at": 1798355575673,
+      "ms": 1103,
+      "phase": "Fault",
+      "status": 0,
+      "release": null
+    },
+    {
+      "at": 1798355576782,
+      "ms": 147,
+      "phase": "Fault",
+      "status": 502,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355577184,
+      "ms": 10,
+      "phase": "Fault",
+      "status": 502,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355577587,
+      "ms": 4,
+      "phase": "Fault",
+      "status": 502,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355577988,
+      "ms": 3,
+      "phase": "Fault",
+      "status": 502,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355578391,
+      "ms": 12,
+      "phase": "Fault",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355578793,
+      "ms": 7,
+      "phase": "Fault",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355579195,
+      "ms": 8,
+      "phase": "Fault",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355579598,
+      "ms": 7,
+      "phase": "Fault",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355579998,
+      "ms": 2,
+      "phase": "Fault",
+      "memory": 11481088,
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4",
+      "observed": 1798355579964
+    },
+    {
+      "at": 1798355580400,
+      "ms": 1,
+      "phase": "Fault",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355580803,
+      "ms": 6,
+      "phase": "After",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355581203,
+      "ms": 6,
+      "phase": "After",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355581605,
+      "ms": 3,
+      "phase": "After",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355582006,
+      "ms": 1,
+      "cpu": 0.6147761194029852,
+      "phase": "After",
+      "memory": 12410880,
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4",
+      "observed": 1798355581966
+    },
+    {
+      "at": 1798355582409,
+      "ms": 5,
+      "phase": "After",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355582811,
+      "ms": 6,
+      "phase": "After",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355583213,
+      "ms": 6,
+      "phase": "After",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355583615,
+      "ms": 6,
+      "phase": "After",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355584016,
+      "ms": 1,
+      "cpu": 0.4595488721804511,
+      "phase": "After",
+      "memory": 12410880,
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4",
+      "observed": 1798355583967
+    },
+    {
+      "at": 1798355584417,
+      "ms": 6,
+      "phase": "After",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355584820,
+      "ms": 5,
+      "phase": "After",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355585223,
+      "ms": 5,
+      "phase": "After",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355585625,
+      "ms": 6,
+      "phase": "After",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355586026,
+      "ms": 2,
+      "cpu": 0.4868513853904282,
+      "phase": "After",
+      "memory": 12423168,
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4",
+      "observed": 1798355585959
+    },
+    {
+      "at": 1798355586426,
+      "ms": 6,
+      "phase": "After",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355586827,
+      "ms": 3,
+      "phase": "After",
+      "status": 200,
+      "release": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    }
+  ],
+  "timeline": [
+    {
+      "at": 1798355568933,
+      "title": "Preflight",
+      "detail": "Verified approved image, managed container and limits"
+    },
+    {
+      "at": 1798355574194,
+      "title": "Injection",
+      "detail": "terminate · 56c22958c61a"
+    },
+    {
+      "at": 1798355577593,
+      "title": "Detected",
+      "detail": "Restart stopped container"
+    },
+    {
+      "at": 1798355580403,
+      "title": "Cleanup",
+      "detail": "Ending injection and checking the gateway"
+    },
+    {
+      "at": 1798355581612,
+      "title": "Verified",
+      "detail": "Nginx → 10d4823c-aa6d-4fad-9cb8-dcf205aa75f4"
+    },
+    {
+      "at": 1798355586836,
+      "title": "COMPLETED",
+      "detail": "Expected effect observed and healthy routing verified"
+    }
+  ],
+  "incident": {
+    "id": "047fe04f-ba7a-4ecc-b1ce-a4bfb124070c",
+    "projectId": "543ac88f-3b05-4717-ab82-fd3e0da8ef3e",
+    "deploymentId": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4",
+    "experimentId": "5da19ad5-0dfd-4ff9-8d64-67dbecc436b0",
+    "kind": "terminate",
+    "detectedAt": "2026-12-27T07:12:57.459Z",
+    "firstFailureAt": "2026-12-27T07:12:56.153Z",
+    "action": "Restart stopped container",
+    "attempts": 1,
+    "recoveredAt": "2026-12-27T07:13:00.352Z",
+    "downtimeMs": 2738,
+    "status": "RECOVERED",
+    "acknowledgedAt": null,
+    "resolvedAt": null,
+    "reason": "HTTP 502 after 2 consecutive failures",
+    "project": {
+      "name": "Beacon · Disposable lab"
+    }
+  },
+  "project": {
+    "name": "Beacon · Disposable lab"
+  },
+  "events": [
+    {
+      "id": 413,
+      "deploymentId": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4",
+      "time": "2026-12-27T07:12:56.158Z",
+      "kind": "Health",
+      "detail": "DEGRADED · Connection failed or timed out",
+      "duration": null
+    },
+    {
+      "id": 414,
+      "deploymentId": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4",
+      "time": "2026-12-27T07:12:57.445Z",
+      "kind": "Health",
+      "detail": "UNHEALTHY · HTTP 502",
+      "duration": null
+    },
+    {
+      "id": 415,
+      "deploymentId": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4",
+      "time": "2026-12-27T07:12:57.462Z",
+      "kind": "Incident",
+      "detail": "HTTP 502 after 2 consecutive failures",
+      "duration": null
+    },
+    {
+      "id": 416,
+      "deploymentId": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4",
+      "time": "2026-12-27T07:12:57.462Z",
+      "kind": "Recovery requested",
+      "detail": "Restart stopped container",
+      "duration": null
+    },
+    {
+      "id": 417,
+      "deploymentId": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4",
+      "time": "2026-12-27T07:12:58.093Z",
+      "kind": "Readiness",
+      "detail": "Waiting for 2 consecutive successes",
+      "duration": null
+    },
+    {
+      "id": 418,
+      "deploymentId": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4",
+      "time": "2026-12-27T07:13:00.354Z",
+      "kind": "Service restored",
+      "detail": "Verified through Nginx",
+      "duration": 2893
+    }
+  ],
+  "alerts": [
+    {
+      "id": "dd086479-a4fa-457e-b9be-bde60a98c4ae",
+      "projectId": "543ac88f-3b05-4717-ab82-fd3e0da8ef3e",
+      "deploymentId": "10d4823c-aa6d-4fad-9cb8-dcf205aa75f4",
+      "eventId": null,
+      "metric": "errors",
+      "severity": "warning",
+      "reason": "errors 18.18 ≥ 5 for 1s",
+      "createdAt": "2026-12-27T07:12:59.966Z",
+      "resolvedAt": null,
+      "acknowledgedAt": null
+    }
+  ],
+  "stats": {
+    "All": {
+      "total": 42,
+      "ok": 36,
+      "failed": 6,
+      "availability": 85.71428571428571,
+      "mean": 60.523809523809526,
+      "p95": 147,
+      "cpu": 2.218282828282828,
+      "memory": 12423168,
+      "duration": 17895
+    },
+    "Baseline": {
+      "total": 14,
+      "ok": 14,
+      "failed": 0,
+      "availability": 100,
+      "mean": 4.214285714285714,
+      "p95": 8,
+      "cpu": 2.218282828282828,
+      "memory": 11870208,
+      "duration": 5225
+    },
+    "Fault": {
+      "total": 12,
+      "ok": 6,
+      "failed": 6,
+      "availability": 50,
+      "mean": 200.83333333333334,
+      "p95": 1106,
+      "cpu": null,
+      "memory": 11481088,
+      "duration": 5842
+    },
+    "After": {
+      "total": 16,
+      "ok": 16,
+      "failed": 0,
+      "availability": 100,
+      "mean": 4.5625,
+      "p95": 6,
+      "cpu": 0.6147761194029852,
+      "memory": 12423168,
+      "duration": 6027
+    }
+  },
+  "detectionMs": 3265,
+  "recoveryMs": 2893,
+  "downtimeMs": 2738,
+  "alertMs": 5772,
+  "attempts": 1
+}

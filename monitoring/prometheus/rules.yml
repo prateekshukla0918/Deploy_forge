@@ -1,0 +1,11 @@
+groups:
+- name: platform
+  rules:
+  - record: forge:requests_per_second
+    expr: sum by (project) (rate(forge_http_total[1m]))
+  - alert: CollectorUnavailable
+    expr: up{job="deployforge"} == 0 or time() - forge_collected_seconds > 20
+    for: 30s
+  - alert: GatewayUnavailable
+    expr: forge_gateway_up == 0
+    for: 30s

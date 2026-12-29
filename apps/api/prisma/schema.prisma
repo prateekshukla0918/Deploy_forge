@@ -1,0 +1,288 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(uuid()) @db.Uuid
+  name         String
+  email        String    @unique
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  sessions     Session[]
+  projects     Project[]
+}
+
+model Session {
+  digest    String   @id
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+enum Status {
+  NOT_DEPLOYED
+}
+
+model Project {
+  stacks              Stack[]
+  labApprovedAt       DateTime?
+  experiments         Experiment[]
+  incidents           Incident[]
+  inventory           Inventory?
+  dependencies        String[]     @default([])
+  rules               AlertRule[]
+  alerts              Alert[]
+  deployments         Deployment[]
+  id                  String       @id @default(uuid()) @db.Uuid
+  ownerId             String       @db.Uuid
+  owner               User         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name                String       @db.VarChar(80)
+  description         String       @default("")
+  repositoryUrl       String
+  repositoryOwner     String
+  repositoryName      String
+  branch              String
+  framework           String
+  language            String?
+  defaultBranch       String?
+  repositoryUpdatedAt DateTime?
+  visibility          String?
+  status              Status       @default(NOT_DEPLOYED)
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  @@index([ownerId, updatedAt])
+}
+
+enum Stage {
+  QUEUED
+  CLONING
+  BUILDING
+  STARTING
+  HEALTH_CHECKING
+  RUNNING
+  FAILED
+  CANCELLED
+  STOPPED
+}
+
+enum ReleaseRole {
+  CANDIDATE
+  ACTIVE
+  PREVIOUS
+  RESERVE
+  RETIRED
+}
+
+model ReleaseEvent {
+  id           Int        @id @default(autoincrement())
+  deploymentId String     @db.Uuid
+  deployment   Deployment @relation(fields: [deploymentId], references: [id], onDelete: Cascade)
+  time         DateTime   @default(now())
+  kind         String
+  detail       String
+  duration     Int?
+
+  @@index([deploymentId, time])
+}
+
+model Deployment {
+  buildStartedAt    DateTime?
+  firstFailureAt    DateTime?
+  detectionMs       Int?
+  performance       Json?
+  alerts            Alert[]
+  role              ReleaseRole     @default(CANDIDATE)
+  phase             String          @default("PENDING")
+  condition         String          @default("STARTING")
+  promotedAt        DateTime?
+  checkedAt         DateTime?
+  verifiedAt        DateTime?
+  failures          Int             @default(0)
+  successes         Int             @default(0)
+  rollback          String?
+  reason            String?
+  incidentAt        DateTime?
+  recoveryMs        Int?
+  originalImage     String?
+  originalContainer String?
+  events            ReleaseEvent[]
+  id                String          @id @default(uuid()) @db.Uuid
+  projectId         String          @db.Uuid
+  project           Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  repository        String
+  branch            String
+  sha               String
+  trigger           String
+  delivery          String?         @unique
+  jobId             String          @unique
+  stage             Stage           @default(QUEUED)
+  action            String?
+  cancelled         Boolean         @default(false)
+  config            Json
+  encrypted         String
+  image             String?
+  container         String?
+  port              Int?
+  url               String?
+  createdAt         DateTime        @default(now())
+  startedAt         DateTime?
+  builtAt           DateTime?
+  deployedAt        DateTime?
+  finishedAt        DateTime?
+  failure           String?
+  health            String?
+  logs              DeploymentLog[]
+
+  @@index([projectId, createdAt])
+  @@index([stage])
+}
+
+model DeploymentLog {
+  id           Int        @id @default(autoincrement())
+  deploymentId String     @db.Uuid
+  deployment   Deployment @relation(fields: [deploymentId], references: [id], onDelete: Cascade)
+  time         DateTime   @default(now())
+  source       String
+  level        String
+  message      String
+
+  @@index([deploymentId, id])
+}
+
+model AlertRule {
+  projectId     String    @db.Uuid
+  project       Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  metric        String
+  threshold     Float
+  seconds       Int
+  severity      String
+  enabled       Boolean   @default(true)
+  since         DateTime?
+  cooldownUntil DateTime?
+  updatedAt     DateTime  @default(now())
+
+  @@id([projectId, metric])
+}
+
+model Alert {
+  id             String     @id @default(uuid()) @db.Uuid
+  projectId      String     @db.Uuid
+  project        Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  deploymentId   String     @db.Uuid
+  deployment     Deployment @relation(fields: [deploymentId], references: [id], onDelete: Cascade)
+  eventId        Int?
+  metric         String
+  severity       String
+  reason         String
+  createdAt      DateTime   @default(now())
+  resolvedAt     DateTime?
+  acknowledgedAt DateTime?
+
+  @@index([projectId, createdAt])
+}
+
+model Inventory {
+  projectId  String   @id @db.Uuid
+  project    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  observedAt DateTime
+  snapshot   Json
+}
+
+model Experiment {
+  id           String    @id @default(uuid()) @db.Uuid
+  projectId    String    @db.Uuid
+  project      Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  deploymentId String    @db.Uuid
+  candidateId  String?   @db.Uuid
+  kind         String
+  seconds      Int
+  probeMs      Int       @default(400)
+  expected     String
+  state        String    @default("QUEUED")
+  slot         Int?      @unique @default(1)
+  cancelled    Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  startedAt    DateTime?
+  injectedAt   DateTime?
+  endedAt      DateTime?
+  outcome      String?
+  samples      Json      @default("[]")
+  timeline     Json      @default("[]")
+  incident     Incident?
+
+  @@index([projectId, createdAt])
+}
+
+model Incident {
+  id             String      @id @default(uuid()) @db.Uuid
+  projectId      String      @db.Uuid
+  project        Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  deploymentId   String      @db.Uuid
+  experimentId   String?     @unique @db.Uuid
+  experiment     Experiment? @relation(fields: [experimentId], references: [id], onDelete: Cascade)
+  kind           String
+  detectedAt     DateTime    @default(now())
+  firstFailureAt DateTime?
+  action         String
+  attempts       Int         @default(0)
+  recoveredAt    DateTime?
+  downtimeMs     Int?
+  status         String      @default("OPEN")
+  acknowledgedAt DateTime?
+  resolvedAt     DateTime?
+  reason         String?
+
+  @@index([projectId, detectedAt])
+}
+
+model Stack {
+  id        String     @id @default(uuid()) @db.Uuid
+  projectId String     @db.Uuid
+  project   Project    @relation(fields: [projectId], references: [id], onDelete: Restrict)
+  name      String
+  provider  String
+  config    Json
+  revision  Int        @default(1)
+  status    String     @default("DRAFT")
+  readyPlan String?    @db.Uuid
+  recorded  Json       @default("[]")
+  outputs   Json       @default("{}")
+  busy      Boolean    @default(false)
+  runs      StackRun[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@unique([projectId, name])
+}
+
+model StackRun {
+  id         String    @id @default(uuid()) @db.Uuid
+  stackId    String    @db.Uuid
+  stack      Stack     @relation(fields: [stackId], references: [id], onDelete: Cascade)
+  revision   Int
+  operation  String
+  config     Json
+  planId     String?   @db.Uuid
+  status     String    @default("QUEUED")
+  summary    Json      @default("[]")
+  drift      Json      @default("[]")
+  logs       String[]  @default([])
+  digest     String?
+  reviewedAt DateTime?
+  createdAt  DateTime  @default(now())
+  startedAt  DateTime?
+  endedAt    DateTime?
+
+  @@index([stackId, createdAt])
+  @@index([status])
+}

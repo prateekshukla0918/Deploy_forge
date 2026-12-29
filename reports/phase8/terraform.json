@@ -1,0 +1,190 @@
+{
+  "stackId": "e83fb596-5d45-441f-a861-ec85ba3783eb",
+  "note": "The first apply is the intentional modified-plan test.",
+  "operations": [
+    {
+      "operation": "validate",
+      "revision": 1,
+      "status": "SUCCEEDED",
+      "actions": [],
+      "drift": [],
+      "result": "Finished · DRAFT"
+    },
+    {
+      "operation": "plan",
+      "revision": 1,
+      "status": "SUCCEEDED",
+      "actions": [
+        [
+          "docker_container.demo",
+          "create"
+        ],
+        [
+          "docker_image.demo",
+          "create"
+        ],
+        [
+          "docker_network.private",
+          "create"
+        ]
+      ],
+      "drift": [],
+      "result": "Finished · PLAN_READY"
+    },
+    {
+      "operation": "plan",
+      "revision": 2,
+      "status": "SUCCEEDED",
+      "actions": [
+        [
+          "docker_container.demo",
+          "create"
+        ],
+        [
+          "docker_image.demo",
+          "create"
+        ],
+        [
+          "docker_network.private",
+          "create"
+        ]
+      ],
+      "drift": [],
+      "result": "Finished · PLAN_READY"
+    },
+    {
+      "operation": "apply",
+      "revision": 2,
+      "status": "FAILED",
+      "actions": [],
+      "drift": [],
+      "result": "Plan approval or integrity check failed. Generate a new plan."
+    },
+    {
+      "operation": "plan",
+      "revision": 2,
+      "status": "SUCCEEDED",
+      "actions": [
+        [
+          "docker_container.demo",
+          "create"
+        ],
+        [
+          "docker_image.demo",
+          "create"
+        ],
+        [
+          "docker_network.private",
+          "create"
+        ]
+      ],
+      "drift": [],
+      "result": "Finished · PLAN_READY"
+    },
+    {
+      "operation": "apply",
+      "revision": 2,
+      "status": "SUCCEEDED",
+      "actions": [],
+      "drift": [],
+      "result": "Finished · PROVISIONED"
+    },
+    {
+      "operation": "plan",
+      "revision": 2,
+      "status": "SUCCEEDED",
+      "actions": [],
+      "drift": [],
+      "result": "Finished · PLAN_READY"
+    },
+    {
+      "operation": "plan",
+      "revision": 3,
+      "status": "SUCCEEDED",
+      "actions": [
+        [
+          "docker_container.demo",
+          "update"
+        ]
+      ],
+      "drift": [],
+      "result": "Finished · PLAN_READY"
+    },
+    {
+      "operation": "apply",
+      "revision": 3,
+      "status": "SUCCEEDED",
+      "actions": [],
+      "drift": [],
+      "result": "Finished · PROVISIONED"
+    },
+    {
+      "operation": "refresh",
+      "revision": 3,
+      "status": "SUCCEEDED",
+      "actions": [],
+      "drift": [
+        [
+          "docker_container.demo",
+          "destroy"
+        ]
+      ],
+      "result": "Finished · DRIFTED"
+    },
+    {
+      "operation": "plan",
+      "revision": 3,
+      "status": "SUCCEEDED",
+      "actions": [
+        [
+          "docker_container.demo",
+          "create"
+        ]
+      ],
+      "drift": [
+        [
+          "docker_container.demo",
+          "destroy"
+        ]
+      ],
+      "result": "Finished · PLAN_READY"
+    },
+    {
+      "operation": "apply",
+      "revision": 3,
+      "status": "SUCCEEDED",
+      "actions": [],
+      "drift": [],
+      "result": "Finished · PROVISIONED"
+    },
+    {
+      "operation": "destroy-plan",
+      "revision": 3,
+      "status": "SUCCEEDED",
+      "actions": [
+        [
+          "docker_container.demo",
+          "destroy"
+        ],
+        [
+          "docker_image.demo",
+          "destroy"
+        ],
+        [
+          "docker_network.private",
+          "destroy"
+        ]
+      ],
+      "drift": [],
+      "result": "Finished · PLAN_READY"
+    },
+    {
+      "operation": "destroy",
+      "revision": 3,
+      "status": "SUCCEEDED",
+      "actions": [],
+      "drift": [],
+      "result": "Finished · DESTROYED"
+    }
+  ]
+}

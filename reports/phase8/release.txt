@@ -1,0 +1,16 @@
+> test:releases
+> tsx tests/releases.ts
+
+DeployForge deployment worker ready
+Initial http://a4c4471b-864e-486e-bd8d-9f7911dacc36.localhost:18080 STABLE null
+Switch 111 samples 0 failures 24 V1 87 V2 2474 ms to switch
+Rejected V3 Health check timed out
+Invalid configuration restored V2
+Rollback ROLLED_BACK detection ms 1547 controller recovery ms 1927 observed interruption ms 3553 failed probes 34
+DeployForge deployment worker ready
+Manual V1 and stabilization restart verified
+Recreated V2 from recorded image
+Missing target rejected, V2 still serving
+No fallback correctly marked unavailable
+PASS managed cleanup, owner checks, gateway and WebSocket
+PASS

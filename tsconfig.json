@@ -1,0 +1,9 @@
+{
+  "extends": "./apps/api/tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "module": "ESNext",
+    "moduleResolution": "bundler"
+  },
+  "include": ["tests", "playwright.config.ts", "apps/api/prisma/seed.ts"]
+}

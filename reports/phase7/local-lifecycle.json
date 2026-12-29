@@ -1,0 +1,435 @@
+{
+  "source": "npm run test:iac",
+  "stackId": "475eb5b6-52b1-48ea-bd0e-96a0d161e55a",
+  "provider": "Local Docker on colima-deployforge",
+  "terraform": "1.13.5",
+  "notes": [
+    "The first apply was deliberately given a modified saved plan and failed the integrity check.",
+    "The three observations follow creation, in-place memory update and repair of an intentionally removed container. The loopback URLs are historical.",
+    "The final destroy removed all three resources. Independent inventory checks found no remaining stack containers, networks or images."
+  ],
+  "observations": [
+    {
+      "memoryMiB": 112,
+      "image_id": "sha256:0462ed294a2251024c2cb473adede6af3d1c715409af2e38b07f1d039fa9213e",
+      "network_id": "a58eff746cdaccfdaead1c0bb76df392e98e4d1b9cc10221c7b198b117de5a73",
+      "container_id": "145451710f065e32e5c58ada8d66712111164faa812ad559fc2d2e790c348c94",
+      "application_url": "http://127.0.0.1:32896"
+    },
+    {
+      "memoryMiB": 144,
+      "image_id": "sha256:0462ed294a2251024c2cb473adede6af3d1c715409af2e38b07f1d039fa9213e",
+      "network_id": "a58eff746cdaccfdaead1c0bb76df392e98e4d1b9cc10221c7b198b117de5a73",
+      "container_id": "145451710f065e32e5c58ada8d66712111164faa812ad559fc2d2e790c348c94",
+      "application_url": "http://127.0.0.1:32896"
+    },
+    {
+      "memoryMiB": 144,
+      "image_id": "sha256:0462ed294a2251024c2cb473adede6af3d1c715409af2e38b07f1d039fa9213e",
+      "network_id": "a58eff746cdaccfdaead1c0bb76df392e98e4d1b9cc10221c7b198b117de5a73",
+      "container_id": "6111091ee1d118958635e92a2fe0fcd78d9435965180621c7e9b01d783414ea3",
+      "application_url": "http://127.0.0.1:32897"
+    }
+  ],
+  "runs": [
+    {
+      "id": "330ded92-3099-4af8-8566-fd1cd6e824da",
+      "operation": "validate",
+      "revision": 1,
+      "planId": null,
+      "reviewedAt": null,
+      "startedAt": "2026-12-27T16:15:42.086Z",
+      "endedAt": "2026-12-27T16:15:42.336Z",
+      "status": "SUCCEEDED",
+      "actions": [],
+      "drift": [],
+      "logs": [
+        "2026-12-27T16:15:42.089Z  terraform fmt",
+        "2026-12-27T16:15:42.113Z  terraform init",
+        "2026-12-27T16:15:42.215Z  terraform validate",
+        "2026-12-27T16:15:42.334Z  Docker configuration valid.",
+        "Finished · DRAFT"
+      ]
+    },
+    {
+      "id": "f9e9174d-ac75-4d83-b215-9aac8ec68595",
+      "operation": "plan",
+      "revision": 1,
+      "planId": null,
+      "reviewedAt": "2026-12-27T16:15:44.145Z",
+      "startedAt": "2026-12-27T16:15:43.088Z",
+      "endedAt": "2026-12-27T16:15:43.685Z",
+      "status": "SUCCEEDED",
+      "actions": [
+        {
+          "address": "docker_container.demo",
+          "action": "create"
+        },
+        {
+          "address": "docker_image.demo",
+          "action": "create"
+        },
+        {
+          "address": "docker_network.private",
+          "action": "create"
+        }
+      ],
+      "drift": [],
+      "logs": [
+        "2026-12-27T16:15:43.091Z  terraform fmt",
+        "2026-12-27T16:15:43.116Z  terraform init",
+        "2026-12-27T16:15:43.207Z  terraform validate",
+        "2026-12-27T16:15:43.336Z  Docker configuration valid.",
+        "2026-12-27T16:15:43.388Z  terraform plan",
+        "2026-12-27T16:15:43.567Z  terraform show",
+        "2026-12-27T16:15:43.681Z  3 planned changes · 0 drift records.",
+        "Finished · PLAN_READY"
+      ]
+    },
+    {
+      "id": "d9d4ee83-e67b-4d17-a24e-2c09910bf919",
+      "operation": "plan",
+      "revision": 2,
+      "planId": null,
+      "reviewedAt": "2026-12-27T16:15:45.667Z",
+      "startedAt": "2026-12-27T16:15:45.089Z",
+      "endedAt": "2026-12-27T16:15:45.639Z",
+      "status": "SUCCEEDED",
+      "actions": [
+        {
+          "address": "docker_container.demo",
+          "action": "create"
+        },
+        {
+          "address": "docker_image.demo",
+          "action": "create"
+        },
+        {
+          "address": "docker_network.private",
+          "action": "create"
+        }
+      ],
+      "drift": [],
+      "logs": [
+        "2026-12-27T16:15:45.091Z  terraform fmt",
+        "2026-12-27T16:15:45.115Z  terraform init",
+        "2026-12-27T16:15:45.208Z  terraform validate",
+        "2026-12-27T16:15:45.334Z  Docker configuration valid.",
+        "2026-12-27T16:15:45.379Z  terraform plan",
+        "2026-12-27T16:15:45.547Z  terraform show",
+        "2026-12-27T16:15:45.636Z  3 planned changes · 0 drift records.",
+        "Finished · PLAN_READY"
+      ]
+    },
+    {
+      "id": "e23606ff-fc6c-4ac6-bf2b-bb943d48f072",
+      "operation": "apply",
+      "revision": 2,
+      "planId": "d9d4ee83-e67b-4d17-a24e-2c09910bf919",
+      "reviewedAt": null,
+      "startedAt": "2026-12-27T16:15:46.089Z",
+      "endedAt": "2026-12-27T16:15:46.368Z",
+      "status": "FAILED",
+      "actions": [],
+      "drift": [],
+      "logs": [
+        "2026-12-27T16:15:46.091Z  terraform fmt",
+        "2026-12-27T16:15:46.113Z  terraform init",
+        "2026-12-27T16:15:46.200Z  terraform validate",
+        "2026-12-27T16:15:46.324Z  Docker configuration valid.",
+        "Plan approval or integrity check failed. Generate a new plan."
+      ]
+    },
+    {
+      "id": "4755866a-ef33-4f0d-88f2-e37ef307670b",
+      "operation": "plan",
+      "revision": 2,
+      "planId": null,
+      "reviewedAt": "2026-12-27T16:15:47.698Z",
+      "startedAt": "2026-12-27T16:15:47.092Z",
+      "endedAt": "2026-12-27T16:15:47.623Z",
+      "status": "SUCCEEDED",
+      "actions": [
+        {
+          "address": "docker_container.demo",
+          "action": "create"
+        },
+        {
+          "address": "docker_image.demo",
+          "action": "create"
+        },
+        {
+          "address": "docker_network.private",
+          "action": "create"
+        }
+      ],
+      "drift": [],
+      "logs": [
+        "2026-12-27T16:15:47.094Z  terraform fmt",
+        "2026-12-27T16:15:47.119Z  terraform init",
+        "2026-12-27T16:15:47.204Z  terraform validate",
+        "2026-12-27T16:15:47.315Z  Docker configuration valid.",
+        "2026-12-27T16:15:47.369Z  terraform plan",
+        "2026-12-27T16:15:47.527Z  terraform show",
+        "2026-12-27T16:15:47.619Z  3 planned changes · 0 drift records.",
+        "Finished · PLAN_READY"
+      ]
+    },
+    {
+      "id": "99ec85ec-de57-4c83-ba06-4cae26c72675",
+      "operation": "apply",
+      "revision": 2,
+      "planId": "4755866a-ef33-4f0d-88f2-e37ef307670b",
+      "reviewedAt": null,
+      "startedAt": "2026-12-27T16:15:48.094Z",
+      "endedAt": "2026-12-27T16:15:51.126Z",
+      "status": "SUCCEEDED",
+      "actions": [],
+      "drift": [],
+      "logs": [
+        "2026-12-27T16:15:48.097Z  terraform fmt",
+        "2026-12-27T16:15:48.129Z  terraform init",
+        "2026-12-27T16:15:48.218Z  terraform validate",
+        "2026-12-27T16:15:48.332Z  Docker configuration valid.",
+        "2026-12-27T16:15:48.371Z  terraform show",
+        "2026-12-27T16:15:48.450Z  terraform apply",
+        "2026-12-27T16:15:50.998Z  terraform show",
+        "2026-12-27T16:15:51.123Z  Recorded 3 managed resources.",
+        "Finished · PROVISIONED"
+      ]
+    },
+    {
+      "id": "23658967-a4be-4390-be94-bee05f990f68",
+      "operation": "plan",
+      "revision": 2,
+      "planId": null,
+      "reviewedAt": null,
+      "startedAt": "2026-12-27T16:15:53.104Z",
+      "endedAt": "2026-12-27T16:15:55.862Z",
+      "status": "SUCCEEDED",
+      "actions": [],
+      "drift": [],
+      "logs": [
+        "2026-12-27T16:15:53.108Z  terraform fmt",
+        "2026-12-27T16:15:53.141Z  terraform init",
+        "2026-12-27T16:15:53.228Z  terraform validate",
+        "2026-12-27T16:15:53.336Z  Docker configuration valid.",
+        "2026-12-27T16:15:53.337Z  terraform show",
+        "2026-12-27T16:15:53.472Z  terraform plan",
+        "2026-12-27T16:15:55.771Z  terraform show",
+        "2026-12-27T16:15:55.859Z  0 planned changes · 0 drift records.",
+        "Finished · PLAN_READY"
+      ]
+    },
+    {
+      "id": "9aaacd7c-0fcb-4e16-9b70-4f129dcc81a3",
+      "operation": "plan",
+      "revision": 3,
+      "planId": null,
+      "reviewedAt": "2026-12-27T16:16:00.159Z",
+      "startedAt": "2026-12-27T16:15:57.100Z",
+      "endedAt": "2026-12-27T16:15:59.821Z",
+      "status": "SUCCEEDED",
+      "actions": [
+        {
+          "address": "docker_container.demo",
+          "action": "update",
+          "diff": [
+            {
+              "after": "144",
+              "field": "memory",
+              "before": "112"
+            },
+            {
+              "after": "288",
+              "field": "memory_swap",
+              "before": "224"
+            }
+          ]
+        }
+      ],
+      "drift": [],
+      "logs": [
+        "2026-12-27T16:15:57.104Z  terraform fmt",
+        "2026-12-27T16:15:57.131Z  terraform init",
+        "2026-12-27T16:15:57.220Z  terraform validate",
+        "2026-12-27T16:15:57.326Z  Docker configuration valid.",
+        "2026-12-27T16:15:57.327Z  terraform show",
+        "2026-12-27T16:15:57.443Z  terraform plan",
+        "2026-12-27T16:15:59.718Z  terraform show",
+        "2026-12-27T16:15:59.817Z  1 planned changes · 0 drift records.",
+        "Finished · PLAN_READY"
+      ]
+    },
+    {
+      "id": "0e5838be-0568-4302-9e6c-943a680db0f3",
+      "operation": "apply",
+      "revision": 3,
+      "planId": "9aaacd7c-0fcb-4e16-9b70-4f129dcc81a3",
+      "reviewedAt": null,
+      "startedAt": "2026-12-27T16:16:01.105Z",
+      "endedAt": "2026-12-27T16:16:01.822Z",
+      "status": "SUCCEEDED",
+      "actions": [],
+      "drift": [],
+      "logs": [
+        "2026-12-27T16:16:01.109Z  terraform fmt",
+        "2026-12-27T16:16:01.138Z  terraform init",
+        "2026-12-27T16:16:01.231Z  terraform validate",
+        "2026-12-27T16:16:01.348Z  Docker configuration valid.",
+        "2026-12-27T16:16:01.349Z  terraform show",
+        "2026-12-27T16:16:01.478Z  terraform show",
+        "2026-12-27T16:16:01.559Z  terraform apply",
+        "2026-12-27T16:16:01.694Z  terraform show",
+        "2026-12-27T16:16:01.820Z  Recorded 3 managed resources.",
+        "Finished · PROVISIONED"
+      ]
+    },
+    {
+      "id": "fe0c98cc-0831-4de2-9913-ca2a0fa05b75",
+      "operation": "refresh",
+      "revision": 3,
+      "planId": null,
+      "reviewedAt": null,
+      "startedAt": "2026-12-27T16:16:04.110Z",
+      "endedAt": "2026-12-27T16:16:06.703Z",
+      "status": "SUCCEEDED",
+      "actions": [],
+      "drift": [
+        {
+          "address": "docker_container.demo",
+          "action": "destroy"
+        }
+      ],
+      "logs": [
+        "2026-12-27T16:16:04.113Z  terraform fmt",
+        "2026-12-27T16:16:04.143Z  terraform init",
+        "2026-12-27T16:16:04.233Z  terraform validate",
+        "2026-12-27T16:16:04.339Z  Docker configuration valid.",
+        "2026-12-27T16:16:04.339Z  terraform show",
+        "2026-12-27T16:16:04.454Z  terraform plan -refresh-only",
+        "2026-12-27T16:16:06.613Z  terraform show",
+        "2026-12-27T16:16:06.700Z  0 planned changes · 1 drift records.",
+        "Finished · DRIFTED"
+      ]
+    },
+    {
+      "id": "d2af1fb3-d46c-4fa2-82d5-0dcf7324ac72",
+      "operation": "plan",
+      "revision": 3,
+      "planId": null,
+      "reviewedAt": "2026-12-27T16:16:11.229Z",
+      "startedAt": "2026-12-27T16:16:08.110Z",
+      "endedAt": "2026-12-27T16:16:10.726Z",
+      "status": "SUCCEEDED",
+      "actions": [
+        {
+          "address": "docker_container.demo",
+          "action": "create"
+        }
+      ],
+      "drift": [
+        {
+          "address": "docker_container.demo",
+          "action": "destroy"
+        }
+      ],
+      "logs": [
+        "2026-12-27T16:16:08.112Z  terraform fmt",
+        "2026-12-27T16:16:08.142Z  terraform init",
+        "2026-12-27T16:16:08.226Z  terraform validate",
+        "2026-12-27T16:16:08.337Z  Docker configuration valid.",
+        "2026-12-27T16:16:08.338Z  terraform show",
+        "2026-12-27T16:16:08.460Z  terraform plan",
+        "2026-12-27T16:16:10.632Z  terraform show",
+        "2026-12-27T16:16:10.724Z  1 planned changes · 1 drift records.",
+        "Finished · PLAN_READY"
+      ]
+    },
+    {
+      "id": "fad65f46-c8de-4e7c-8761-01086a028a91",
+      "operation": "apply",
+      "revision": 3,
+      "planId": "d2af1fb3-d46c-4fa2-82d5-0dcf7324ac72",
+      "reviewedAt": null,
+      "startedAt": "2026-12-27T16:16:12.116Z",
+      "endedAt": "2026-12-27T16:16:13.486Z",
+      "status": "SUCCEEDED",
+      "actions": [],
+      "drift": [],
+      "logs": [
+        "2026-12-27T16:16:12.118Z  terraform fmt",
+        "2026-12-27T16:16:12.146Z  terraform init",
+        "2026-12-27T16:16:12.284Z  terraform validate",
+        "2026-12-27T16:16:12.407Z  Docker configuration valid.",
+        "2026-12-27T16:16:12.407Z  terraform show",
+        "2026-12-27T16:16:12.562Z  terraform show",
+        "2026-12-27T16:16:12.650Z  terraform apply",
+        "2026-12-27T16:16:13.340Z  terraform show",
+        "2026-12-27T16:16:13.482Z  Recorded 3 managed resources.",
+        "Finished · PROVISIONED"
+      ]
+    },
+    {
+      "id": "3b37aa06-c2a2-420d-8a04-9cefe9c7e6cd",
+      "operation": "destroy-plan",
+      "revision": 3,
+      "planId": null,
+      "reviewedAt": "2026-12-27T16:16:20.680Z",
+      "startedAt": "2026-12-27T16:16:17.612Z",
+      "endedAt": "2026-12-27T16:16:20.471Z",
+      "status": "SUCCEEDED",
+      "actions": [
+        {
+          "address": "docker_container.demo",
+          "action": "destroy"
+        },
+        {
+          "address": "docker_image.demo",
+          "action": "destroy"
+        },
+        {
+          "address": "docker_network.private",
+          "action": "destroy"
+        }
+      ],
+      "drift": [],
+      "logs": [
+        "2026-12-27T16:16:17.615Z  terraform fmt",
+        "2026-12-27T16:16:17.641Z  terraform init",
+        "2026-12-27T16:16:17.731Z  terraform validate",
+        "2026-12-27T16:16:17.875Z  Docker configuration valid.",
+        "2026-12-27T16:16:17.875Z  terraform show",
+        "2026-12-27T16:16:18.013Z  terraform plan -destroy",
+        "2026-12-27T16:16:20.362Z  terraform show",
+        "2026-12-27T16:16:20.468Z  3 planned changes · 0 drift records.",
+        "Finished · PLAN_READY"
+      ]
+    },
+    {
+      "id": "db85085f-4f06-40b4-9a48-d171fc083225",
+      "operation": "destroy",
+      "revision": 3,
+      "planId": "3b37aa06-c2a2-420d-8a04-9cefe9c7e6cd",
+      "reviewedAt": null,
+      "startedAt": "2026-12-27T16:16:21.126Z",
+      "endedAt": "2026-12-27T16:16:25.194Z",
+      "status": "SUCCEEDED",
+      "actions": [],
+      "drift": [],
+      "logs": [
+        "2026-12-27T16:16:21.129Z  terraform fmt",
+        "2026-12-27T16:16:21.156Z  terraform init",
+        "2026-12-27T16:16:21.244Z  terraform validate",
+        "2026-12-27T16:16:21.358Z  Docker configuration valid.",
+        "2026-12-27T16:16:21.359Z  terraform show",
+        "2026-12-27T16:16:21.500Z  terraform show",
+        "2026-12-27T16:16:21.582Z  terraform apply",
+        "2026-12-27T16:16:24.928Z  terraform show",
+        "2026-12-27T16:16:25.046Z  terraform destroy",
+        "2026-12-27T16:16:25.192Z  Verified empty managed state.",
+        "Finished · DESTROYED"
+      ]
+    }
+  ]
+}

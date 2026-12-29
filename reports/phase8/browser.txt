@@ -1,0 +1,28 @@
+✓  1 tests/journey.spec.ts:12:1 › protected dashboard, loading, empty workspace, CRUD and logout (6.1s)
+1 passed (7.1s)
+
+✓  1 tests/portfolio.spec.ts:11:1 › one operator journey with bounded gateway and API sampling (1.8m)
+1 passed (1.8m)
+
+✓  1 tests/blue-green.spec.ts:6:1 › inspect candidate, gateway promotion, failed version and recovery timeline (37.7s)
+✘  2 tests/cloud.spec.ts:8:1 › visual AWS configuration and reviewed local Terraform lifecycle (10.4m)
+✓  3 tests/deploy.spec.ts:5:1 › deploy local Git demo, follow SSE, open app and stop (48.4s)
+✘  4 tests/infrastructure.spec.ts:8:1 › worker inventory, flow, release controls and isolation (16.2m)
+✘  5 tests/lab.spec.ts:7:1 › local lab, containment, recovery, incident and exported evidence (17.4m)
+✘  6 tests/observability.spec.ts:23:1 › measure two versions, alerts, privacy, degraded monitoring and rollback (15.5m)
+4 failed
+2 passed (1.0h)
+
+✓  1 tests/cloud.spec.ts:8:1 › visual AWS configuration and reviewed local Terraform lifecycle (40.9s)
+✓  2 tests/infrastructure.spec.ts:8:1 › worker inventory, flow, release controls and isolation (1.9m)
+✓  3 tests/lab.spec.ts:7:1 › local lab, containment, recovery, incident and exported evidence (46.9s)
+One notification, acknowledged and resolved 2026-12-28T16:48:12.900Z 2026-12-28T16:48:16.886Z
+Prometheus offline, V2 promoted 697a80f4-fc9e-477a-b7fd-e0c52a4cea12
+Rollback alert 1354 2350
+✓  4 tests/observability.spec.ts:23:1 › measure two versions, alerts, privacy, degraded monitoring and rollback (1.6m)
+4 passed (5.0m)
+
+Application performance 4 of 4 panels populated
+Container resources 6 of 6 panels populated
+Deployment reliability 6 of 6 panels populated
+Gateway health 4 of 4 panels populated

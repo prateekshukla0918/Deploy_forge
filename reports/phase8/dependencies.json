@@ -1,0 +1,113 @@
+{
+  "source": "npm audit --json",
+  "before": {
+    "info": 0,
+    "low": 0,
+    "moderate": 4,
+    "high": 4,
+    "critical": 0,
+    "total": 8
+  },
+  "after": {
+    "info": 0,
+    "low": 0,
+    "moderate": 3,
+    "high": 4,
+    "critical": 0,
+    "total": 7
+  },
+  "change": "fflate 0.8.2 to 0.8.4",
+  "findings": {
+    "@prisma/config": {
+      "severity": "high",
+      "via": [
+        "deepmerge-ts",
+        "effect"
+      ],
+      "fixAvailable": {
+        "name": "prisma",
+        "version": "8.0.1",
+        "isSemVerMajor": true
+      }
+    },
+    "bullmq": {
+      "severity": "moderate",
+      "via": [
+        "cron-parser",
+        "semver"
+      ],
+      "fixAvailable": {
+        "name": "bullmq",
+        "version": "6.9.3",
+        "isSemVerMajor": true
+      }
+    },
+    "cron-parser": {
+      "severity": "moderate",
+      "via": [
+        {
+          "title": "cron-parser: Unbounded cron field expansion causes heap exhaustion (DoS) in `CronExpressionParser.parse()`",
+          "url": "https://github.com/advisories/GHSA-r9w7-75q6-r884"
+        }
+      ],
+      "fixAvailable": {
+        "name": "bullmq",
+        "version": "6.9.3",
+        "isSemVerMajor": true
+      }
+    },
+    "deepmerge-ts": {
+      "severity": "high",
+      "via": [
+        {
+          "title": "DeepmergeTS has stack exhaustion when merging recursive object graphs",
+          "url": "https://github.com/advisories/GHSA-ggr8-5vv4-36mx"
+        }
+      ],
+      "fixAvailable": {
+        "name": "prisma",
+        "version": "8.0.1",
+        "isSemVerMajor": true
+      }
+    },
+    "effect": {
+      "severity": "high",
+      "via": [
+        {
+          "title": "Effect: ReDoS in Schema.TemplateLiteral compiled regex",
+          "url": "https://github.com/advisories/GHSA-7589-6fvf-x4pw"
+        }
+      ],
+      "fixAvailable": {
+        "name": "prisma",
+        "version": "8.0.1",
+        "isSemVerMajor": true
+      }
+    },
+    "prisma": {
+      "severity": "high",
+      "via": [
+        "@prisma/config"
+      ],
+      "fixAvailable": {
+        "name": "prisma",
+        "version": "8.0.1",
+        "isSemVerMajor": true
+      }
+    },
+    "semver": {
+      "severity": "moderate",
+      "via": [
+        {
+          "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+          "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6"
+        }
+      ],
+      "fixAvailable": {
+        "name": "bullmq",
+        "version": "6.9.3",
+        "isSemVerMajor": true
+      }
+    }
+  }
+}

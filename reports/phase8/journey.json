@@ -1,0 +1,252 @@
+{
+  "completedAt": "2026-12-27T16:32:39.644Z",
+  "projectId": "51c5b58e-eb78-4b74-bd46-18d46b8027a2",
+  "requests": {
+    "dashboard": {
+      "count": 10,
+      "meanMs": 2.5,
+      "p95Ms": 4.61,
+      "unexpectedFailures": 0,
+      "samplesMs": [
+        4.61,
+        2.27,
+        2.41,
+        2.24,
+        3.1,
+        2.07,
+        2,
+        2.31,
+        2.03,
+        1.93
+      ]
+    },
+    "project": {
+      "count": 10,
+      "meanMs": 2.56,
+      "p95Ms": 4.96,
+      "unexpectedFailures": 0,
+      "samplesMs": [
+        3.03,
+        2.51,
+        2.34,
+        2.49,
+        2.07,
+        2.2,
+        2.02,
+        4.96,
+        1.92,
+        2.04
+      ]
+    },
+    "enqueue": {
+      "count": 3,
+      "meanMs": 12.07,
+      "p95Ms": 18.86,
+      "unexpectedFailures": 0,
+      "samplesMs": [
+        18.86,
+        8.58,
+        8.77
+      ]
+    },
+    "gateway": {
+      "count": 16,
+      "meanMs": 1.26,
+      "p95Ms": 2.93,
+      "unexpectedFailures": 0,
+      "samplesMs": [
+        2.87,
+        2.93,
+        1.33,
+        1.08,
+        1.09,
+        1.02,
+        1.01,
+        0.92,
+        1.17,
+        0.89,
+        0.84,
+        1.33,
+        1.06,
+        0.94,
+        0.91,
+        0.81
+      ]
+    },
+    "infrastructure": {
+      "count": 8,
+      "meanMs": 4.56,
+      "p95Ms": 5.55,
+      "unexpectedFailures": 0,
+      "samplesMs": [
+        5.31,
+        4.48,
+        4.78,
+        3.73,
+        5.55,
+        5.51,
+        3.83,
+        3.27
+      ]
+    },
+    "metrics": {
+      "count": 8,
+      "meanMs": 6,
+      "p95Ms": 7.51,
+      "unexpectedFailures": 0,
+      "samplesMs": [
+        5.59,
+        5.45,
+        5.75,
+        7.03,
+        5.63,
+        6.17,
+        4.91,
+        7.51
+      ]
+    },
+    "switch": {
+      "count": 30,
+      "meanMs": 3.32,
+      "p95Ms": 6.02,
+      "unexpectedFailures": 0,
+      "samplesMs": [
+        3.66,
+        1.24,
+        1.72,
+        1.57,
+        1.55,
+        1.57,
+        2.02,
+        3.1,
+        4.99,
+        1.71,
+        3.58,
+        5.57,
+        2.48,
+        1.68,
+        1.54,
+        1.51,
+        5.54,
+        5.4,
+        2.35,
+        6.02,
+        5.92,
+        2.16,
+        2.61,
+        5.15,
+        1.52,
+        6.02,
+        4.54,
+        1.76,
+        5.18,
+        5.81
+      ]
+    }
+  },
+  "summary": {
+    "samples": 2,
+    "memorySamples": 3,
+    "seconds": 9.999000072479248,
+    "cpu": 0.1252211305282632,
+    "memory": 11167061.333333334,
+    "requests": 17,
+    "rps": 1.7001700046777635,
+    "success": 17,
+    "client": 0,
+    "server": 0,
+    "gateway": 0,
+    "upstream": 0,
+    "errors": 0,
+    "latency": 0.23529411764705882,
+    "p50": 0,
+    "p95": 1,
+    "p99": 1,
+    "from": 1798389059.583,
+    "to": 1798389069.582
+  },
+  "switch": {
+    "from": "e97d3263-10ef-4cbb-aefa-33ff0f00afc1",
+    "to": "afb65a0c-7385-4a21-871d-974675037e99",
+    "firstNewMs": 2469,
+    "oldCount": 16,
+    "newCount": 14,
+    "observedFailedProbes": 0
+  },
+  "rejected": "94202db9-e16a-45bb-8690-334eab35968e",
+  "experiment": {
+    "id": "a05be4cf-0499-4391-83d6-8d890628962f",
+    "detectionMs": 2800,
+    "recoveryMs": 3039,
+    "downtimeMs": 2015,
+    "stats": {
+      "All": {
+        "total": 43,
+        "ok": 37,
+        "failed": 6,
+        "availability": 86.04651162790698,
+        "mean": 30.325581395348838,
+        "p95": 11,
+        "cpu": 2.539116883116883,
+        "memory": 12451840,
+        "duration": 17549
+      },
+      "Baseline": {
+        "total": 14,
+        "ok": 14,
+        "failed": 0,
+        "availability": 100,
+        "mean": 3.142857142857143,
+        "p95": 7,
+        "cpu": 2.539116883116883,
+        "memory": 10981376,
+        "duration": 5218
+      },
+      "Fault": {
+        "total": 13,
+        "ok": 7,
+        "failed": 6,
+        "availability": 53.84615384615385,
+        "mean": 91.23076923076923,
+        "p95": 1103,
+        "cpu": 1.176180904522613,
+        "memory": 11788288,
+        "duration": 5516
+      },
+      "After": {
+        "total": 16,
+        "ok": 16,
+        "failed": 0,
+        "availability": 100,
+        "mean": 4.625,
+        "p95": 9,
+        "cpu": 1.536070528967254,
+        "memory": 12451840,
+        "duration": 6017
+      }
+    }
+  },
+  "terraform": {
+    "stackId": "a0cd449a-72f3-4cc8-ae06-2ba365cab39a",
+    "changes": [
+      {
+        "diff": [
+          {
+            "after": "128",
+            "field": "memory",
+            "before": "96"
+          },
+          {
+            "after": "256",
+            "field": "memory_swap",
+            "before": "192"
+          }
+        ],
+        "action": "update",
+        "address": "docker_container.demo"
+      }
+    ],
+    "final": "DESTROYED"
+  },
+  "revokedHttpStatus": 401
+}

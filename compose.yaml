@@ -1,0 +1,45 @@
+services:
+  prometheus:
+    profiles: [monitoring]
+    image: deployforge-prometheus:local
+    ports: ["127.0.0.1:59090:9090"]
+    command: ["--config.file=/etc/prometheus/prometheus.yml","--storage.tsdb.path=/prometheus","--storage.tsdb.retention.time=26h","--storage.tsdb.retention.size=256MB"]
+    mem_limit: 256m
+    cpus: 0.5
+    volumes: ["metrics:/prometheus"]
+  grafana:
+    profiles: [monitoring]
+    image: deployforge-grafana:local
+    ports: ["127.0.0.1:53000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+    depends_on: [prometheus]
+    mem_limit: 256m
+    cpus: 0.5
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server","--appendonly","yes","--maxmemory-policy","noeviction"]
+    ports: ["127.0.0.1:56379:6379"]
+    volumes: ["queue:/data"]
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: forge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: deployforge
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U forge -d deployforge"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  metrics:
+  queue:
+  postgres:

@@ -1,0 +1,55 @@
+{
+  "name": "deployforge",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k 'npm run dev -w api' 'npm run dev -w web'",
+    "build": "npm run build -w api && npm run build -w web",
+    "lint": "eslint apps packages tests",
+    "typecheck": "tsc --noEmit -p apps/api && tsc --noEmit -p apps/web && tsc --noEmit",
+    "db:generate": "prisma generate --schema apps/api/prisma/schema.prisma",
+    "db:migrate": "sh scripts/migrate.sh",
+    "db:seed": "tsx apps/api/prisma/seed.ts",
+    "test": "vitest run tests/*.test.ts",
+    "e2e": "playwright test",
+    "worker": "tsx apps/api/src/worker.ts",
+    "demo": "sh demo/prepare.sh",
+    "test:engine": "tsx tests/engine.ts",
+    "test:releases": "tsx tests/releases.ts",
+    "monitoring": "sh monitoring/start.sh",
+    "test:monitoring": "TEST_MONITORING=1 playwright test tests/observability.spec.ts",
+    "test:grafana": "tsx tests/grafana.ts",
+    "lab:prepare": "tsx apps/api/src/lab-provision.ts",
+    "test:lab": "tsx tests/lab.ts",
+    "worker:iac": "tsx apps/api/src/iac/worker.ts",
+    "test:iac": "tsx tests/iac.ts",
+    "iac:setup": "sh terraform/setup.sh",
+    "start": "concurrently -k --names api,web,deploy,iac 'npm run start -w api' 'npm run start -w web' 'node apps/api/dist/worker.js' 'node apps/api/dist/iac/worker.js'",
+    "test:portfolio": "TEST_PORTFOLIO=1 playwright test tests/portfolio.spec.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56",
+    "@types/node": "^24",
+    "@types/supertest": "^6",
+    "concurrently": "^9",
+    "eslint": "^9",
+    "eslint-config-next": "^16",
+    "prettier": "^3",
+    "prisma": "6.19.x",
+    "supertest": "^7",
+    "tsx": "^4",
+    "typescript": "^5.9",
+    "vitest": "^4"
+  },
+  "overrides": {
+    "bullmq@5.81.6": {
+      "semver": "7.8.6"
+    },
+    "@prisma/config@6.19.3": {
+      "effect": "3.22.1"
+    }
+  }
+}
