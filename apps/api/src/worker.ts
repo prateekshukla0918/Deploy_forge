@@ -1,9 +1,17 @@
+import { witness } from "./live-ready";
 import { startLab } from "./lab-worker";
 let closeLab: (() => Promise<void>) | undefined;
 import { verified } from "./incidents";
 import { capacity, startDiscovery } from "./discovery";
 import { Worker } from "bullmq";
-import { mkdtemp, rm, lstat, writeFile, readdir } from "node:fs/promises";
+import {
+  chmod,
+  mkdtemp,
+  rm,
+  lstat,
+  writeFile,
+  readdir,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { switchRoute, ensureGateway } from "./gateway";
@@ -256,10 +264,34 @@ async function processJob(id: string, jobId: string) {
       await rm(join(cwd, ".git"), { recursive: true, force: true });
       if (!(await lstat(join(cwd, "Dockerfile")).catch(() => null))?.isFile())
         throw new RuntimeError("Root Dockerfile required");
+      // The login agent uses umask 077. Only the reviewed sample's application
+      // file must be readable by the image's unprivileged node user.
+      if (d.repository === demo && process.env.DEPLOYFORGE_LIVE === "1") {
+        const sample = join(cwd, "server.cjs");
+        if (!(await lstat(sample)).isFile())
+          throw new RuntimeError("Bad fixture");
+        await chmod(sample, 0o644);
+      }
       await step("BUILDING", { buildStartedAt: new Date() });
       await run(
         "docker",
-        ["build", "--force-rm", "--label", label + "=" + id, "-t", tag, "."],
+        [
+          "build",
+          "--force-rm",
+          ...(d.repository === demo && process.env.DEPLOYFORGE_LIVE === "1"
+            ? [
+                "--cpu-period=100000",
+                "--cpu-quota=50000",
+                "--memory=256m",
+                "--memory-swap=256m",
+              ]
+            : []),
+          "--label",
+          label + "=" + id,
+          "-t",
+          tag,
+          ".",
+        ],
         {
           cwd,
           timeout: cfg.build * 1000,
@@ -485,6 +517,7 @@ worker.on("failed", async (job) => {
     });
   }
 });
+let lastSync = 0;
 let busy = false;
 async function sync() {
   if (busy) return;
@@ -507,6 +540,7 @@ async function sync() {
       }
     }
     await retire();
+    lastSync = Date.now();
   } catch {
     console.error("Worker reconciliation delayed");
   } finally {
@@ -514,6 +548,10 @@ async function sync() {
   }
 }
 let initialized = false;
+const readiness =
+  process.env.DEPLOYFORGE_LIVE === "1"
+    ? witness(worker, () => initialized && Date.now() - lastSync < 12000)
+    : undefined;
 const interval = setInterval(() => {
   if (initialized) void sync();
 }, 500);
@@ -555,6 +593,7 @@ async function boot() {
 void boot();
 for (const sig of ["SIGINT", "SIGTERM"])
   process.once(sig, async () => {
+    readiness?.close();
     clearInterval(interval);
     await closeLab?.();
     await worker.close();

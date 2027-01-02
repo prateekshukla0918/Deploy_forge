@@ -15,7 +15,7 @@ const captures = [
 ];
 
 await mkdir(out, {recursive:true});
-for (const name of ["mark.svg", "stack.svg", "gallery.js", "styles.css", "vercel.json"]) {
+for (const name of ["mark.svg", "stack.svg", "live.js", "live.css", "gallery.js", "styles.css", "vercel.json"]) {
   await copyFile(join(here,name), join(out,name));
 }
 const font = join(root, "node_modules/@fontsource-variable/geist");
@@ -35,5 +35,8 @@ for (const [n, [id, title, shot, caption]] of captures.entries()) {
     <figcaption><span>0${n+1} / 0${captures.length}</span> ${caption}</figcaption>
   </figure>`);
 }
+await mkdir(join(out,"api"),{recursive:true});
+await copyFile(join(here,"api/live.js"),join(out,"api/live.js"));
+const live = await readFile(join(here,"live.html"),"utf8");
 const template = await readFile(join(here,"index.html"),"utf8");
-await writeFile(join(out,"index.html"),template.replace("<!--TABS-->",tabs.join("\n")).replace("<!--CAPTURES-->",panels.join("\n")));
+await writeFile(join(out,"index.html"),template.replace("<!--LIVE-->",live).replace("<!--TABS-->",tabs.join("\n")).replace("<!--CAPTURES-->",panels.join("\n")));

@@ -1,0 +1,220 @@
+#live {
+  border-top: 1px solid var(--line);
+  padding: 30px 0;
+  background: #f4f3ed;
+}
+#live [hidden] {
+  display: none !important;
+}
+.live-line,
+.live-title,
+.live-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.live-line {
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 22px;
+}
+#live h2 {
+  font-size: 26px;
+  letter-spacing: -0.045em;
+}
+#live p,
+#loss {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 8px;
+  max-width: 710px;
+}
+#availability {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #d2d0c8;
+  border-radius: 16px;
+  font: 600 12px/1 var(--mono);
+  padding: 6px 10px;
+  gap: 6px;
+  color: #585751;
+}
+#availability:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#availability[data-state="online"] {
+  color: #126345;
+  background: #e0f1e5;
+  border-color: #c2dfcb;
+}
+#availability:is([data-state="starting"], [data-state="degraded"]) {
+  background: #fff0d8;
+  color: #914009;
+  border-color: #eccba8;
+}
+#live button,
+#live input,
+#live select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0 14px;
+  min-height: 42px;
+  font:
+    550 14px Geist,
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  border: 1px solid #cccac3;
+  border-radius: 8px;
+  background: var(--paper);
+}
+.live-line .live-actions {
+  flex-shrink: 0;
+}
+#live button:hover:enabled {
+  border-color: #79776e;
+}
+#live button:is(#launch, #deploy, [type="submit"]):enabled {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+#live button:is(#launch, #deploy, [type="submit"]):enabled:hover {
+  background: #ff8749;
+}
+#live button:disabled {
+  cursor: not-allowed;
+  color: #77766f;
+  background: #e6e5df;
+  border-color: #deddd6;
+}
+#live #startup {
+  padding: 0;
+  min-height: 26px;
+  background: none;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-top: 8px;
+}
+#live #live-message:empty {
+  display: none;
+}
+#live #live-message:not(:empty),
+#loss {
+  color: #9a360e;
+  font-weight: 520;
+  margin-top: 16px;
+}
+#loss a {
+  text-decoration: underline;
+}
+#operator,
+#workspace {
+  border-top: 1px solid #d6d4cc;
+  margin-top: 24px;
+  padding: 22px 0 6px;
+}
+#live input {
+  max-width: 100%;
+  min-width: 0;
+  flex: 1;
+}
+#operator {
+  max-width: 610px;
+}
+#operator label,
+#workspace h4 {
+  font-weight: 620;
+}
+#operator .live-actions,
+#workspace .live-actions {
+  margin-top: 16px;
+}
+#workspace h3 {
+  font-size: 28px;
+}
+#workspace .kicker {
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin: 0 0 10px;
+}
+#workspace h4 {
+  margin: 24px 0 10px;
+}
+.telemetry {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+#workspace .records,
+#log {
+  max-width: 100%;
+  overflow: auto;
+  border-radius: 7px;
+}
+#workspace table {
+  font: 13px var(--mono);
+  text-align: left;
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--paper);
+}
+#workspace th,
+#workspace td {
+  white-space: nowrap;
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+}
+#log {
+  background: #171717;
+  color: #e4e4dc;
+  margin: 0;
+  padding: 18px;
+  max-height: 275px;
+  font: 13px/1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 940px) {
+  .live-line {
+    align-items: start;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .live-line .live-actions {
+    flex-shrink: 1;
+  }
+}
+@media (max-width: 640px) {
+  .telemetry {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  #live .live-actions {
+    gap: 8px;
+  }
+  #live button,
+  #live select {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+  #operator input {
+    flex-basis: 100%;
+  }
+  #live #launch svg {
+    display: none;
+  }
+  #live .live-line .live-actions {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+}

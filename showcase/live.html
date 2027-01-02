@@ -1,0 +1,121 @@
+<section id="live" aria-labelledby="live-title">
+  <div class="wrap">
+    <div class="live-line">
+      <div>
+        <div class="live-title">
+          <h2 id="live-title">Live Demo</h2>
+          <span id="availability" role="status" data-state="checking"
+            >Checking</span
+          >
+        </div>
+        <p id="availability-text" aria-live="polite">
+          Checking server availability.
+        </p>
+      </div>
+      <div class="live-actions">
+        <button id="retry" hidden>Retry Connection</button>
+        <button id="launch" disabled>
+          Launch Live Demo <svg aria-hidden="true"><use href="#down" /></svg>
+        </button>
+      </div>
+    </div>
+    <div id="loss" hidden role="alert">
+      Connection lost. Live controls have been disconnected.
+      <a href="#tour">Return to the showcase ↓</a>
+    </div>
+    <button id="startup" hidden>Operator service recovery</button>
+    <form id="operator" hidden>
+      <label for="access">Operator key</label>
+      <p>
+        Only the operator can access this private workspace. The screenshot tour
+        below is public.
+      </p>
+      <div class="live-actions">
+        <input
+          id="access"
+          type="password"
+          maxlength="64"
+          required
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="submit">Sign in</button
+        ><button type="button" id="dismiss">Cancel</button>
+      </div>
+    </form>
+    <p id="live-message" role="status"></p>
+    <section id="workspace" hidden aria-labelledby="dash-title">
+      <div class="section-heading">
+        <div>
+          <p class="kicker"><i></i>Authenticated · Local engine</p>
+          <h3 id="dash-title">DeployForge dashboard</h3>
+        </div>
+        <button id="logout">Sign out</button>
+      </div>
+      <p>
+        Approved Git sample · deployforge-local/demo @ main · 0.5 CPU / 128 MiB
+        per container. Demo resources expire 30 minutes after the last
+        operation.
+      </p>
+      <div class="live-actions">
+        <select id="version" aria-label="Approved sample revision">
+          <option value="1">V1 · Healthy</option>
+          <option value="2">V2 · Healthy</option>
+          <option value="3">V3 · Fail readiness</option>
+          <option value="4">V4 · Fail after promotion</option>
+        </select>
+        <button id="deploy">Deploy release</button
+        ><button id="rollback">Roll back</button
+        ><button id="cleanup">Clean up demo</button>
+      </div>
+      <div class="telemetry">
+        <div>
+          <h4>Nginx traffic</h4>
+          <p id="traffic"></p>
+        </div>
+        <div>
+          <h4>Infrastructure</h4>
+          <p id="resources"></p>
+        </div>
+      </div>
+      <h4>Release history</h4>
+      <div class="records">
+        <table>
+          <thead>
+            <tr>
+              <th>Version</th>
+              <th>Commit</th>
+              <th>Stage</th>
+              <th>Phase</th>
+              <th>Traffic</th>
+              <th>Health</th>
+              <th>Rollback</th>
+            </tr>
+          </thead>
+          <tbody id="history"></tbody>
+        </table>
+      </div>
+      <h4>Build and deployment logs</h4>
+      <pre id="log" tabindex="0"></pre>
+      <h4>Resilience lab</h4>
+      <p id="lab-info"></p>
+      <div class="live-actions">
+        <button id="prepare">Prepare disposable lab</button>
+        <select id="kind" aria-label="Fault type">
+          <option value="terminate">Container termination</option>
+          <option value="missing">Missing container</option>
+          <option value="unhealthy">Unhealthy application</option>
+          <option value="cpu">CPU pressure</option>
+          <option value="memory">Memory pressure</option>
+          <option value="latency">Network delay</option>
+          <option value="deployment">Failed deployment</option>
+        </select>
+        <button id="experiment">Run 8s fault</button>
+      </div>
+    </section>
+    <noscript
+      >Live status requires JavaScript. The project and measurements remain
+      available below.</noscript
+    >
+  </div>
+</section>

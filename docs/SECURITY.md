@@ -1,12 +1,14 @@
 # Local security review
 
+See [the live demo boundary](LIVE_DEMO.md#security-and-limits) for the separate operator key, short-lived browser session and signed Vercel relay. The controls below describe the full local application.
+
 **Scope** — trusted developer workstation, approved repositories and local services. The review covered source, integration behavior, launch restrictions, a prospective Git manifest and npm advisories. It establishes no security certification or hostile-tenant isolation.
 
 | Control | Evidence and boundary |
 |---|---|
 | Authentication | Scrypt uses a random 16-byte salt, N=131072, r=8 and p=1. Session tokens contain 32 random bytes. PostgreSQL stores their SHA-256 digests. Tests cover bad login, expiry, logout, rate limits and cross-owner requests. Cookies are HttpOnly, SameSite=Lax and last seven days. Production mode requires HTTPS and uses a Secure host cookie. |
 | Request integrity | State changes require the exact APP_ORIGIN. JSON size limits and Zod validate supported inputs. SSE rechecks session ownership. The signed push route is the sole origin exception. |
-| Webhooks | POST /api/hooks/{project UUID} requires a raw JSON push with X-Hub-Signature-256, X-GitHub-Event and a UUID X-GitHub-Delivery. Tests cover invalid HMAC, wrong ref, accepted current tip and duplicate rejection. Delivery deduplication lasts while deployment history exists. No public listener was configured. |
+| Webhooks | POST /api/hooks/{project UUID} requires a raw JSON push with X-Hub-Signature-256, X-GitHub-Event and a UUID X-GitHub-Delivery. Tests cover invalid HMAC, wrong ref, accepted current tip and duplicate rejection. Delivery deduplication lasts while deployment history exists. The webhook has no public listener. |
 | Source and secrets | Exact case-sensitive owner/repo@branch approval, public metadata only, fixed GitHub host, redirects disabled and ancestry check. Project-bound AES-256-GCM encrypts runtime variables. Values stay out of API responses. Literal values, common credential patterns and query strings are masked before retention. Transformed secrets can still leak. Never put secrets in builds or logs. |
 | Worker boundary | On this Mac both npm service launchers use scripts/services.sb. A connection probe through that launcher returned EPERM on the dedicated Docker socket while the workers used it successfully. The profile also denies reads of stack state. It covers specific local endpoints, with no equivalent enforcement on other systems or direct Node launches. The processes still share a local OS account, filesystem and network. |
 | Container limits | Application containers drop capabilities, set no-new-privileges, CPU, memory and PID limits, bounded logs and loopback publishing. Terraform's fixed demo adds a read-only filesystem and non-root user. Source builds and worker access are privileged. Only approve trusted code. See [Docker Engine security](https://docs.docker.com/engine/security/). |

@@ -1,5 +1,7 @@
 # An eight-minute DeployForge walkthrough
 
+For the public portfolio and restricted live walkthrough, see the [live demo guide](LIVE_DEMO.md). The full local walkthrough below includes Terraform and requires the private console.
+
 Use a local throwaway account, the built-in repository and a dedicated Colima profile. Keep cloud credentials and AWS authorization unset. Have Chrome and the terminal side by side. Run the [setup checks](../README.md) before presenting.
 
 **Before the timer** — Register the demo account. With both workers and monitoring running, prepare the separate lab fixture and copy the commit IDs in order.

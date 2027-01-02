@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export PATH="/opt/homebrew/bin:$PATH"
+exec python3 live/mac.py "${1:-status}"

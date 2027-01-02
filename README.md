@@ -1,6 +1,6 @@
 # DeployForge
 
-**[Explore the public showcase](https://deployforge-portfolio-six.vercel.app/)** · Browse original screenshots and measured results. The interactive dashboard and deployment controls require the local backend.
+**[Explore the public showcase](https://deployforge-portfolio-six.vercel.app/)** · Browse the five original screenshots and measured results anytime. [Live Demo](https://deployforge-portfolio-six.vercel.app/#live) connects authorized operators to the Mac when the engine is ready.
 
 DeployForge is a local deployment platform for trusted applications. Take a commit through a Docker build, follow live logs, switch traffic between releases, inspect real infrastructure and practice recovery on a disposable application. The Terraform workspace provisions local Docker resources and validates a restricted AWS template.
 
@@ -8,11 +8,33 @@ DeployForge is a local deployment platform for trusted applications. Take a comm
 
 ![React Flow view of a deployed application and its gateway](screenshots/infra-graph.png)
 
+## Public showcase and live demo
+
+Vercel serves the portfolio independently. The browser checks a same-origin Vercel function, which exchanges signed requests and responses with a dedicated Tailscale Funnel on the Mac. Launch requires a fresh check of the API, PostgreSQL, Redis, Docker, the worker and Nginx. If the Mac sleeps, shuts down or disconnects, the site retains the tour and results and offers **Retry Connection**.
+
+Only the operator can open the live workspace. It uses the local Git sample, Docker worker, real release history, Nginx traffic, monitoring and disposable lab. The signing key stays server-side. Arbitrary repositories, shell commands, Terraform, Docker access and local account management stay private.
+
+On the **configured Mac**, run these from the project root.
+
+```sh
+./democtl start    # Start the agents, prerequisites and public demo
+./democtl status   # Inspect local checks, Funnel and cleanup
+./democtl stop     # Disable access, clean demo releases and unload both agents
+```
+
+Use `./democtl off` to cut access immediately while keeping the engine local and `./democtl on` to reopen it. Read the operator key privately with `./democtl key`. Enter it only on the linked production site. The demo allows one build at a time, limits build containers to 0.5 CPU and 256 MiB and caps each runtime at 0.5 CPU and 128 MiB. Sample containers expire 30 minutes after the last operation. Shared local dependencies and existing projects are preserved on stop. No wake lock, system DNS change or VPN route is needed.
+
+[Operator guide and verification](docs/LIVE_DEMO.md) · [Showcase build](showcase/README.md)
+
 ## How it works
 
 ```mermaid
 flowchart LR
-  UI[Next.js dashboard] --> API[Express API]
+  Site[Vercel showcase] --> Relay[Same-origin function]
+  Relay -->|Signed HTTPS| Funnel[Tailscale Funnel]
+  Funnel --> Bridge[Mac demo gateway]
+  Bridge -->|Scoped sample account| API[Express API]
+  UI[Local Next.js dashboard] --> API
   API --> DB[(PostgreSQL + Prisma)]
   API --> Q[(Redis + BullMQ)]
   Q --> W[Deployment and lab worker]
@@ -41,7 +63,9 @@ flowchart LR
 - **Resilience** — The operator provisions a separate fixture for seven bounded faults. Reports include baseline, fault and recovery samples, incident actions and JSON export. A normal application is ineligible.
 - **Infrastructure as code** — Select an approved template, edit nodes, inspect or download Terraform, validate, review and confirm a saved plan. The local template builds one image, network and container. Change memory, check drift, review a destroy plan and confirm teardown. AWS validation covers a VPC, public subnet, gateway, route table and association, security group and one EC2 instance. Live AWS planning and provisioning remain unverified and disabled here.
 
-## Start on the existing Mac
+## Full local application on the existing Mac
+
+If the demo agent is running, it already manages the API and deployment worker. Start only `npm run start -w web` and, when needed, `npm run worker:iac` in separate terminals. To switch to the combined local workflow below, run `./democtl stop` first. Avoid duplicate workers.
 
 If [API readiness](http://127.0.0.1:4000/ready) and the dashboard are already available, use them. Keep the existing .env and .local. This installation uses native PostgreSQL on 55432. From the project root, start only missing services.
 
@@ -113,4 +137,4 @@ During verification on 27–28 December 2026, a clean source copy passed lockfil
 
 [Deployment logs](screenshots/phase8/release.png) · [Rejected candidate](screenshots/phase8/rejected.png) · [Incident](screenshots/phase8/incident.png) · [Plan](screenshots/cloud-plan.png) · [Resource inventory](screenshots/cloud-resources.png) · [Mobile graph](screenshots/infra-mobile-graph.png)
 
-Keep DeployForge local. Workers have privileged access to a shared Docker VM. Only approve trusted code. File permissions protect local Terraform state without application-level encryption. The macOS launcher blocks access to specific Docker sockets for web and API processes. Direct launches and other operating systems need their own restrictions. The publication check left three high and two moderate npm package entries across two underlying advisories. Further dependency and isolation work remains open. [Security review](docs/SECURITY.md)
+Keep the full API, local console and management ports on loopback. Only the restricted demo gateway is intended for Funnel. Workers have privileged access to a shared Docker VM. Only approve trusted code. File permissions protect local Terraform state without application-level encryption. The macOS launcher blocks access to specific Docker sockets for web and API processes. Direct launches and other operating systems need their own restrictions. The publication check left three high and two moderate npm package entries across two underlying advisories. Further dependency and isolation work remains open. [Security review](docs/SECURITY.md)
